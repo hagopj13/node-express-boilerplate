@@ -19,3 +19,5 @@ jobs:
          run: yarn install --frozen-lockfile
        - name: linting 
          run: yarn lint
+       - name: testing the code 
+         run: yarn test
