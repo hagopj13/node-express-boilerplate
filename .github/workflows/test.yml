@@ -31,14 +31,14 @@ jobs:
              -u root -p root-pass \
              --authenticationDatabase admin \
              --eval "db.adminCommand('ping').ok" >/dev/null 2>&1; do 
-             echo " the db is up and running "
+             echo " the db is starting  "
              sleep 1
              done
+            echo "now.. the database is up and running now you can test "
 
-
-      #  - name: testing the code 
-      #    run: yarn test
-      #    env: 
-      #      MONGODB_URL: mongodb://root:root-pass@localhost:27017/?authSource=admin
-      #      NODE_ENV: test
-      #      JWT_SECRET: jwt-which-cause errors
+       - name: testing the code 
+         run: yarn test
+         env: 
+           MONGODB_URL: mongodb://root:root-pass@localhost:27017/?authSource=admin
+           NODE_ENV: test
+           JWT_SECRET: jwt-which-cause errors
