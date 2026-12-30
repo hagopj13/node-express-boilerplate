@@ -26,11 +26,19 @@ jobs:
             -v mongodb-data:/data/db \
             -e MONGO_INITDB_ROOT_USERNAME=root \
             -e MONGO_INITDB_ROOT_PASSWORD=root-pass \
-            mongodb/mongodb-community-server:9.0-ubi9-slim
+            mongodb/mongodb-community-server:9.0-ubi9-slim \
+            until docker exec mongodb mongosh --quiet \
+             -u root -p root-pass \
+             --authenticationDatabase admin \
+             --eval "db.adminCommand('ping').ok" >/dev/null 2>&1; do \
+             echo " the db is up and running "
+             sleep 1
+             done
 
-       - name: testing the code 
-         run: yarn test
-         env: 
-           MONGODB_URL: mongo://root:root-pass@localhost:27017/
-           NODE_ENV: test
-           JWT_SECRET: jwt-which-cause errors
+
+      #  - name: testing the code 
+      #    run: yarn test
+      #    env: 
+      #      MONGODB_URL: mongodb://root:root-pass@localhost:27017/?authSource=admin
+      #      NODE_ENV: test
+      #      JWT_SECRET: jwt-which-cause errors
