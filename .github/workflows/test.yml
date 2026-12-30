@@ -19,18 +19,18 @@ jobs:
          run: yarn install --frozen-lockfile
        - name: linting 
          run: yarn lint
-       - name: db container for testing
-         run: | 
-            docker run --name mongodb -d \
-             -p 27017:27017 \
-            -v mongodb-data:/data/db \
-            -e MONGO_INITDB_ROOT_USERNAME=root \
-            -e MONGO_INITDB_ROOT_PASSWORD=root-pass \
-            mongodb/mongodb-community-server:9.0-ubi9-slim
+      #  - name: db container for testing
+      #    run: | 
+      #       docker run --name mongodb -d \
+      #        -p 27017:27017 \
+      #       -v mongodb-data:/data/db \
+      #       -e MONGO_INITDB_ROOT_USERNAME=root \
+      #       -e MONGO_INITDB_ROOT_PASSWORD=root-pass \
+      #       mongodb/mongodb-community-server:9.0-ubi9-slim
 
        - name: testing the code 
          run: yarn test
-         env: 
-           MONGODB_URL: mongo://root:root-pass@localhost:27017/
-           NODE_ENV: test
+        #  env: 
+        #    MONGODB_URL: mongo://root:root-pass@localhost:27017/
+        #    NODE_ENV: test
            
