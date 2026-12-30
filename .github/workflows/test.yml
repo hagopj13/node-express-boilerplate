@@ -33,8 +33,14 @@ jobs:
             echo "now.. the database is up and running now you can test "
 
        - name: testing the code 
-         run: yarn test
+         run: yarn coverage
          env: 
            MONGODB_URL: mongodb://localhost:27017/node-boilerplate
            NODE_ENV: test
            JWT_SECRET: jwt-which-cause errors
+       - name: uploading the coverage report to the artifacts 
+         uses: actions/upload-artifact@v7
+         with:
+           name: test-coverage
+           path: coverage/
+           retention-days: 3
