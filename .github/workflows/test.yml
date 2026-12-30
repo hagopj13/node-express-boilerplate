@@ -2,7 +2,7 @@ name: "test node pipeline "
 on: 
     push: 
         branches: ['feat/**']
-        paths: ['.github/**']
+
 jobs:  
   build_the_image: 
     name: building the image
