@@ -2,7 +2,8 @@ name: "test node pipeline "
 on: 
     push: 
         branches: ['feat/**']
-
+    pull_request: 
+        branches: [main]
 jobs:  
   build_the_image: 
     name: building the image
