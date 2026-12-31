@@ -44,3 +44,15 @@ jobs:
            name: test-coverage
            path: coverage/
            retention-days: 3
+       - name: Sast  sonarqube for code quality check
+         uses: SonarSource/sonarqube-scan-action@v9.0.0
+         env:
+           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+         with:
+          args: >
+            -Dsonar.organization=abooda2003
+            -Dsonar.projectKey=abooda2003_node-express-boilerplate
+            -Dsonar.sources=src
+            -Dsonar.tests=tests/
+            -Dsonar.test.inclusions=**/*.test.js
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info 
